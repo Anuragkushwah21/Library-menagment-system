@@ -1,5 +1,6 @@
 // app/admin/layout.tsx
-import { auth } from '@/auth';
+// import { auth } from '@/auth';
+import { getServerSession } from "next-auth/next";
 import { redirect } from 'next/navigation';
 import { AdminLayoutClient } from './AdminLayoutClient';
 
@@ -13,7 +14,7 @@ export default async function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const session = await auth();
+  const session = await getServerSession();
 
   if (!session) {
     redirect('/login');
