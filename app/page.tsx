@@ -1,8 +1,8 @@
-import { getServerSession } from "next-auth/next";
+import { auth } from '@/auth'; 
 import { redirect } from "next/navigation";
 
 export default async function Home() {
-  const session = await getServerSession();
+  const session = await auth();
 
   if (session) {
     redirect('/admin');
